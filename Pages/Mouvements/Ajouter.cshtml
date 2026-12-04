@@ -1,0 +1,37 @@
+@page
+@model GestionStockApp.Pages.Mouvements.AjouterModel
+@{ ViewData["Title"] = "Enregistrer un mouvement"; }
+<div class="heading"><h1>@ViewData["Title"]</h1></div>
+<form method="post" class="panel edit-form">
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+    <div class="fields">
+        <div>
+            <label asp-for="Mouvement.ProduitId"></label>
+            <select asp-for="Mouvement.ProduitId" asp-items="Model.Produits"><option value="">Choisir un produit</option></select>
+            <span asp-validation-for="Mouvement.ProduitId"></span>
+        </div>
+        <div>
+            <label asp-for="Mouvement.Type"></label>
+            <select asp-for="Mouvement.Type">
+                <option value="">Choisir un type</option>
+                <option value="Entree">Entrée</option>
+                <option value="Sortie">Sortie</option>
+            </select>
+            <span asp-validation-for="Mouvement.Type"></span>
+        </div>
+        <div>
+            <label asp-for="Mouvement.Quantite"></label>
+            <input asp-for="Mouvement.Quantite" min="1">
+            <span asp-validation-for="Mouvement.Quantite"></span>
+        </div>
+        <div>
+            <label asp-for="Mouvement.Commentaire"></label>
+            <textarea asp-for="Mouvement.Commentaire" rows="3"></textarea>
+            <span asp-validation-for="Mouvement.Commentaire"></span>
+        </div>
+    </div>
+    <div class="actions">
+        <button class="button" type="submit">Enregistrer</button>
+        <a class="button secondary" asp-page="Index">Annuler</a>
+    </div>
+</form>

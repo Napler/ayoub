@@ -1,0 +1,39 @@
+@page
+@model GestionStockApp.Pages.IndexModel
+@{ ViewData["Title"] = "Tableau de bord"; }
+<div class="heading">
+    <h1>Tableau de bord</h1>
+    <a class="button" asp-page="/Mouvements/Ajouter">Enregistrer un mouvement</a>
+</div>
+<div class="metrics">
+    <div class="metric card"><span>Références</span><strong>@Model.NombreProduits</strong></div>
+    <div class="metric card"><span>Valeur au prix d’achat</span><strong>@Model.ValeurStock.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("fr-TN")) DT</strong></div>
+    <div class="metric card"><span>Produits sous le seuil</span><strong class="danger">@Model.Alertes.Count</strong></div>
+</div>
+<section class="panel">
+    <h2>Alertes de stock</h2>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">Désignation</th><th scope="col">Stock</th><th scope="col">Seuil</th></tr></thead>
+            <tbody>
+            @foreach (var produit in Model.Alertes)
+            {
+                <tr>
+                    <td>@produit.Code</td>
+                    <td><a asp-page="/Mouvements/Index" asp-route-produitId="@produit.Id">@produit.Designation</a></td>
+                    <td class="danger">@produit.Stock</td>
+                    <td>@produit.SeuilAlerte</td>
+                </tr>
+            }
+            @if (Model.Alertes.Count == 0)
+            {
+                <tr><td colspan="4" class="muted">Aucun produit en alerte.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+<section class="panel">
+    <h2>Derniers mouvements</h2>
+    <partial name="_Mouvements" model="Model.DerniersMouvements" />
+</section>

@@ -1,0 +1,54 @@
+@page
+@model GestionStockApp.Pages.Produits.AjouterModel
+@{ ViewData["Title"] = "Ajouter un produit"; }
+<div class="heading"><h1>@ViewData["Title"]</h1></div>
+<form method="post" class="panel edit-form">
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+    <div class="fields">
+        <div>
+            <label asp-for="Element.Code"></label>
+            <input asp-for="Element.Code">
+            <span asp-validation-for="Element.Code"></span>
+        </div>
+        <div>
+            <label asp-for="Element.Designation"></label>
+            <input asp-for="Element.Designation">
+            <span asp-validation-for="Element.Designation"></span>
+        </div>
+        <div>
+            <label asp-for="Element.PrixAchat"></label>
+            <input asp-for="Element.PrixAchat" type="number" min="0" step="0.01">
+            <span asp-validation-for="Element.PrixAchat"></span>
+        </div>
+        <div>
+            <label asp-for="Element.PrixVente"></label>
+            <input asp-for="Element.PrixVente" type="number" min="0" step="0.01">
+            <span asp-validation-for="Element.PrixVente"></span>
+        </div>
+        <div>
+            <label asp-for="Element.Stock"></label>
+            <input asp-for="Element.Stock">
+            <span asp-validation-for="Element.Stock"></span>
+        </div>
+        <div>
+            <label asp-for="Element.SeuilAlerte"></label>
+            <input asp-for="Element.SeuilAlerte">
+            <span asp-validation-for="Element.SeuilAlerte"></span>
+        </div>
+        <div>
+            <label asp-for="Element.CategorieId"></label>
+            <select asp-for="Element.CategorieId" asp-items="Model.Categories"><option value="">Choisir</option></select>
+            <span asp-validation-for="Element.CategorieId"></span>
+        </div>
+        <div>
+            <label asp-for="Element.FournisseurId"></label>
+            <select asp-for="Element.FournisseurId" asp-items="Model.Fournisseurs"><option value="">Choisir</option></select>
+            <span asp-validation-for="Element.FournisseurId"></span>
+        </div>
+    </div>
+    <div class="actions">
+        <button type="submit" class="button">Enregistrer</button>
+        <a class="button secondary" asp-page="Index">Annuler</a>
+    </div>
+</form>

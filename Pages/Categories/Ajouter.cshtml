@@ -1,0 +1,19 @@
+@page
+@model GestionStockApp.Pages.Categories.AjouterModel
+@{ ViewData["Title"] = "Ajouter une catégorie"; }
+<div class="heading"><h1>@ViewData["Title"]</h1></div>
+<form method="post" class="panel edit-form">
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+    <div class="fields">
+        <div>
+            <label asp-for="Element.Nom"></label>
+            <input asp-for="Element.Nom">
+            <span asp-validation-for="Element.Nom"></span>
+        </div>
+    </div>
+    <div class="actions">
+        <button type="submit" class="button">Enregistrer</button>
+        <a class="button secondary" asp-page="Index">Annuler</a>
+    </div>
+</form>

@@ -1,0 +1,34 @@
+@page
+@model GestionStockApp.Pages.Fournisseurs.AjouterModel
+@{ ViewData["Title"] = "Ajouter un fournisseur"; }
+<div class="heading"><h1>@ViewData["Title"]</h1></div>
+<form method="post" class="panel edit-form">
+    <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+    <div class="fields">
+        <div>
+            <label asp-for="Element.Nom"></label>
+            <input asp-for="Element.Nom">
+            <span asp-validation-for="Element.Nom"></span>
+        </div>
+        <div>
+            <label asp-for="Element.Ville"></label>
+            <input asp-for="Element.Ville">
+            <span asp-validation-for="Element.Ville"></span>
+        </div>
+        <div>
+            <label asp-for="Element.Telephone"></label>
+            <input asp-for="Element.Telephone">
+            <span asp-validation-for="Element.Telephone"></span>
+        </div>
+        <div>
+            <label asp-for="Element.Email"></label>
+            <input asp-for="Element.Email">
+            <span asp-validation-for="Element.Email"></span>
+        </div>
+    </div>
+    <div class="actions">
+        <button type="submit" class="button">Enregistrer</button>
+        <a class="button secondary" asp-page="Index">Annuler</a>
+    </div>
+</form>

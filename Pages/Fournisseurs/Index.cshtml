@@ -1,0 +1,40 @@
+@page
+@model GestionStockApp.Pages.Fournisseurs.IndexModel
+@{ ViewData["Title"] = "Fournisseurs"; }
+<div class="heading">
+    <h1>Fournisseurs</h1>
+    <a class="button" asp-page="Ajouter">Ajouter un fournisseur</a>
+</div>
+<div asp-validation-summary="All" role="alert"></div>
+<section class="panel">
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Nom</th><th scope="col">Ville</th><th scope="col">Téléphone</th><th scope="col">Courriel</th><th scope="col">Actions</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.Elements)
+            {
+                <tr>
+                    <td>@item.Nom</td>
+                    <td>@item.Ville</td>
+                    <td>@item.Telephone</td>
+                    <td>@item.Email</td>
+                    <td>
+                        <div class="actions">
+                            <a asp-page="Modifier" asp-route-id="@item.Id">Modifier</a>
+
+                            <form method="post" asp-page-handler="Supprimer" asp-route-id="@item.Id" onsubmit="return confirm('Confirmer la suppression ?')">
+                                <button class="button delete" type="submit">Supprimer</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (Model.Elements.Count == 0)
+            {
+                <tr><td colspan="5" class="muted">Aucun résultat.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

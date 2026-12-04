@@ -1,0 +1,49 @@
+@page
+@model GestionStockApp.Pages.Produits.IndexModel
+@{ ViewData["Title"] = "Produits"; }
+<div class="heading">
+    <h1>Produits</h1>
+    <a class="button" asp-page="Ajouter">Ajouter un produit</a>
+</div>
+<div asp-validation-summary="All" role="alert"></div>
+<section class="panel">
+    <form method="get" class="filter">
+        <div><label asp-for="Recherche">Désignation</label><input asp-for="Recherche" type="search"></div>
+        <div><label asp-for="CategorieId">Catégorie</label><select asp-for="CategorieId" asp-items="Model.Categories"><option value="">Toutes les catégories</option></select></div>
+        <button class="button" type="submit">Rechercher</button>
+        <a class="button secondary" asp-page="Index">Réinitialiser</a>
+    </form>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th scope="col">Code</th><th scope="col">Désignation</th><th scope="col">Catégorie</th><th scope="col">Fournisseur</th><th scope="col">Prix d’achat</th><th scope="col">Prix de vente</th><th scope="col">Stock</th><th scope="col">Seuil</th><th scope="col">Actions</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model.Elements)
+            {
+                <tr>
+                    <td>@item.Code</td>
+                    <td>@item.Designation</td>
+                    <td>@item.Categorie.Nom</td>
+                    <td>@item.Fournisseur.Nom</td>
+                    <td>@item.PrixAchat.ToString("N2")</td>
+                    <td>@item.PrixVente.ToString("N2")</td>
+                    <td>@item.Stock @if (item.Stock < item.SeuilAlerte) { <span class="pill">Alerte</span> }</td>
+                    <td>@item.SeuilAlerte</td>
+                    <td>
+                        <div class="actions">
+                            <a asp-page="Modifier" asp-route-id="@item.Id">Modifier</a>
+                            <a asp-page="/Mouvements/Index" asp-route-produitId="@item.Id">Historique</a>
+                            <form method="post" asp-page-handler="Supprimer" asp-route-id="@item.Id" onsubmit="return confirm('Confirmer la suppression ?')">
+                                <button class="button delete" type="submit">Supprimer</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (Model.Elements.Count == 0)
+            {
+                <tr><td colspan="9" class="muted">Aucun résultat.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

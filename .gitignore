@@ -1,0 +1,5 @@
+bin/
+obj/
+.vs/
+Data/*.mdf
+Data/*.ldf

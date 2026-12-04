@@ -1,0 +1,15 @@
+@page
+@model GestionStockApp.Pages.Mouvements.IndexModel
+@{ ViewData["Title"] = "Mouvements de stock"; }
+<div class="heading">
+    <h1>Mouvements de stock</h1>
+    <a class="button" asp-page="Ajouter" asp-route-produitId="@Model.ProduitId">Enregistrer un mouvement</a>
+</div>
+<section class="panel">
+    <form method="get" class="filter">
+        <div><label asp-for="ProduitId">Produit</label><select asp-for="ProduitId" asp-items="Model.Produits"><option value="">Tous les produits</option></select></div>
+        <button class="button" type="submit">Afficher l’historique</button>
+        <a class="button secondary" asp-page="Index">Réinitialiser</a>
+    </form>
+    <partial name="_Mouvements" model="Model.Mouvements" />
+</section>
